@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бекзат — разработка сайтов</title>
+<meta name="description" content="Портфолио и создание сайтов с адресом github.io или mywire.org.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap">
+
+<style>
+:root{--bg:#eef0f6;--ink:#12142b;--mute:#5a5e7a;--card:#fff;--acc:#3d3bff;--lime:#d4ff4f;--line:#12142b22}
+@media(prefers-color-scheme:dark){:root{--bg:#0e0f1d;--ink:#eef0ff;--mute:#a2a6c4;--card:#181a2e;--acc:#8c8aff;--line:#ffffff1f;color-scheme:dark}}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Onest,system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.15}
+h2{font-size:clamp(1.7rem,4.5vw,2.8rem);margin-bottom:36px}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}
+section{padding-top:100px}
+header{position:sticky;top:0;z-index:9;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:14px;padding-bottom:14px}
+nav{display:flex;gap:20px;color:var(--mute)}
+nav a:hover{color:var(--acc)}
+.hero{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center;padding-top:70px}
+h1{font-size:clamp(2rem,5.5vw,3.8rem)}
+mark{background:var(--lime);color:#12142b;padding:0 .15em;border-radius:8px}
+.hero p{color:var(--mute);margin:22px 0 28px;max-width:480px}
+.btn{display:inline-block;border:0;cursor:pointer;background:var(--ink);color:var(--bg);font:600 1rem Onest,sans-serif;padding:14px 26px;border-radius:40px;transition:transform .2s}
+.btn:hover{transform:translateY(-3px)}
+.stack{position:relative;height:340px}
+.tile{position:absolute;width:230px;padding:22px;border-radius:20px;border:1px solid var(--line);background:var(--card);box-shadow:0 20px 40px #0002;font:700 1.1rem Unbounded,sans-serif;animation:float 6s ease-in-out infinite}
+.tile small{display:block;font:400 .85rem Onest,sans-serif;opacity:.7;margin-top:40px}
+.tile:nth-child(1){top:0;left:5%;rotate:-7deg}
+.tile:nth-child(2){top:90px;right:0;rotate:6deg;background:var(--lime);color:#12142b;animation-delay:-2s}
+.tile:nth-child(3){bottom:0;left:12%;rotate:-2deg;background:#3d3bff;color:#fff;animation-delay:-4s}
+@keyframes float{50%{translate:0 -12px}}
+.work{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:center;padding:40px 0;border-top:1px solid var(--line)}
+.work:nth-child(even) .screen{order:-1}
+.num{font:700 .9rem Unbounded,sans-serif;color:var(--acc)}
+.work h3{font-size:1.8rem;margin:8px 0 12px}
+.work p{color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tags span{border:1px solid var(--line);border-radius:20px;padding:3px 13px;font-size:.85rem}
+.more{font-weight:600;color:var(--acc)}
+.screen{border-radius:16px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 45px #0000001f}
+.bar{padding:10px 14px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--mute)}
+.view{aspect-ratio:16/10;display:grid;place-items:center;color:#fff;font:700 clamp(1.4rem,4vw,2.4rem) Unbounded,sans-serif}
+.view img{width:100%;height:100%;object-fit:cover}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.box{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:30px}
+.box h3{margin-bottom:12px;color:var(--acc)}
+.box p{color:var(--mute)}
+.box code{display:inline-block;margin-top:16px;background:var(--lime);color:#12142b;padding:4px 10px;border-radius:8px;overflow-wrap:anywhere}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:3px solid var(--ink);padding-top:16px}
+.steps li::before{content:"0" counter(s);font:700 1.6rem Unbounded,sans-serif;color:var(--acc)}
+details{border-bottom:1px solid var(--line);padding:16px 0}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--mute);margin-top:8px}
+.contact{background:#3d3bff;color:#fff;border-radius:28px;padding:44px 30px;display:grid;grid-template-columns:1fr 1fr;gap:34px}
+form{display:grid;gap:12px}
+input,textarea{width:100%;border:0;border-radius:14px;padding:14px;font:inherit;background:#fff;color:#12142b}
+form .btn{background:var(--lime);color:#12142b}
+footer{padding:50px 20px;text-align:center;color:var(--mute)}
+.js .rv{opacity:0;transform:translateY(30px);transition:.7s}
+.js .rv.on{opacity:1;transform:none}
+@media(max-width:760px){.hero,.work,.two,.contact{grid-template-columns:1fr}.work:nth-child(even) .screen{order:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+:root{interpolate-size:allow-keywords}
+.js .rv{transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.hero>div{animation:rise .9s cubic-bezier(.2,.7,.2,1) both}
+.hero>div+div{animation-delay:.2s}
+@keyframes rise{from{opacity:0;translate:0 30px}}
+.screen{display:block;overflow-wrap:anywhere;transition:transform .4s,box-shadow .4s}
+.screen:hover{transform:translateY(-8px);box-shadow:0 30px 60px #3d3bff33}
+.view{overflow:hidden;transition:filter .4s}
+.view img{transition:transform .6s}
+.screen:hover .view{filter:brightness(1.12)}
+.screen:hover img{transform:scale(1.05)}
+.more i{display:inline-block;font-style:normal;transition:transform .3s}
+.more:hover i{transform:translate(4px,-4px)}
+nav a{transition:color .3s}
+.box{transition:opacity .8s,transform .4s,border-color .4s}
+.box:hover{border-color:var(--acc)}
+.tags span{transition:background .3s,color .3s}
+.tags span:hover{background:var(--lime);color:#12142b}
+details::details-content{height:0;overflow:hidden;transition:height .35s,content-visibility .35s allow-discrete}
+details[open]::details-content{height:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a href="#" style="font-weight:600">Бекзат</a>
+  <nav><a href="#works">Работы</a><a href="#address">Адреса</a><a href="#contact">Связаться</a></nav>
+</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <div>
+      <h1>Ваша идея — <mark>готовый сайт</mark> в интернете</h1>
+      <p>Придумываю дизайн, пишу код и публикую сайт на github.io или с адресом mywire.org.</p>
+      <a class="btn wa" href="#contact">Написать в WhatsApp</a>
+    </div>
+    <div class="stack" aria-hidden="true">
+      <div class="tile">Дизайн<small>понятный и красивый</small></div>
+      <div class="tile">Код<small>для телефона и компьютера</small></div>
+      <div class="tile">Запуск<small>сайт доступен по ссылке</small></div>
+    </div>
+  </div>
+
+  <section id="works">
+    <h2>Мои проекты</h2>
+    <div id="list"></div>
+  </section>
+
+  <section id="address">
+    <h2>Где будет жить ваш сайт</h2>
+    <div class="two">
+      <div class="box rv"><h3>github.io</h3><p>GitHub Pages — бесплатный хостинг от GitHub для статических сайтов. Здесь хранятся файлы сайта, и он открывается по защищённой ссылке. Подходит для портфолио, визиток и лендингов.</p><code>beks1k.github.io/nazvanye</code></div>
+      <div class="box rv"><h3>mywire.org</h3><p>MyWire — бесплатное доменное окончание сервиса Dynu. Это только адрес, а не хостинг: он направляет посетителя туда, где лежит сайт, например на GitHub Pages или ваш сервер.</p><code>vashe-imya.mywire.org</code></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Как мы работаем</h2>
+    <ol class="steps">
+      <li class="rv"><h3>Разговор</h3><p>Вы рассказываете, для кого сайт и что на нём нужно.</p></li>
+      <li class="rv"><h3>Макет</h3><p>Показываю, как он будет выглядеть, и вношу правки.</p></li>
+      <li class="rv"><h3>Сборка</h3><p>Делаю сайт и проверяю его на телефоне и компьютере.</p></li>
+      <li class="rv"><h3>Запуск</h3><p>Публикую и отправляю вам готовую ссылку.</p></li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Частые вопросы</h2>
+    <details><summary>Нужно ли платить за адрес?</summary><p>Адреса github.io и mywire.org бесплатны. Стоимость разработки обсуждаем отдельно.</p></details>
+    <details><summary>Можно ли подключить свой домен, например .kz?</summary><p>Да. Домен покупается у регистратора и подключается к сайту.</p></details>
+    <details><summary>Можно ли принимать заявки?</summary><p>Да, например через кнопку или форму, которая открывает WhatsApp с готовым сообщением.</p></details>
+  </section>
+
+  <section id="contact">
+    <div class="contact">
+      <div><h2>Обсудим ваш сайт?</h2><p>Заполните форму, и откроется WhatsApp с готовым сообщением.</p></div>
+      <form id="form">
+        <input id="name" placeholder="Ваше имя" aria-label="Ваше имя" required>
+        <textarea id="idea" rows="4" placeholder="Какой сайт нужен?" aria-label="Какой сайт нужен?" required></textarea>
+        <button class="btn">Отправить в WhatsApp</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>© 2026 Бекзат</footer>
+
+<script>
+const PHONE = "87783784231"; // только цифры, без + и пробелов
+
+// img: путь к скриншоту (например "fount.png") или "" для цветной заглушки
+const GH = "https://github.com/beks1k/";
+const PROJECTS = [
+  {name:"FountHW", repo:"FountHW", text:"Веб-приложение FountHW.", tags:["React","Vite","Firebase"], img:"assets/founthw.png", color:"#3d3bff"},
+  {name:"FountHW Desktop", repo:"FountHW-DesktopAPP", text:"Версия FountHW для компьютера с Windows.", tags:["Electron","Windows"], img:"assets/founthw-desktop.png", color:"#6b2fd6"},
+  {name:"FountHW Android", repo:"FountHW-AndroidApp", text:"Версия FountHW для телефонов на Android.", tags:["Capacitor","Android"], img:"", color:"#0f9d7a"},
+  {name:"ExpensesWallet", repo:"ExpensesWallet", text:"Проект для учёта расходов.", tags:["Финансы"], img:"assets/expenses.png", color:"#d9622b"},
+  {name:"DS Webhook", repo:"dswebhook", text:"Инструмент для работы с вебхуками.", tags:["Webhook"], img:"assets/ds.png", color:"#e0486f"},
+  {name:"ReadX", repo:"readx", text:"Подробности о проекте — в репозитории на GitHub.", tags:["GitHub"], img:"assets/readx.png", color:"#1b6f9e"}
+];
+
+document.getElementById("list").innerHTML = PROJECTS.map((p,i) => `
+  <article class="work rv">
+    <div>
+      <span class="num">0${i+1}</span><h3>${p.name}</h3><p>${p.text}</p>
+      <div class="tags">${p.tags.map(t => `<span>${t}</span>`).join("")}</div>
+      <a class="more" href="${GH+p.repo}" target="_blank" rel="noopener">Открыть на GitHub <i>↗</i></a>
+    </div>
+    <a class="screen" href="${GH+p.repo}" target="_blank" rel="noopener" aria-label="${p.name} на GitHub">
+      <div class="bar">● ● ● &nbsp;github.com/beks1k/${p.repo}</div>
+      <div class="view" style="background:${p.color}">${p.img ? `<img src="${p.img}" alt="${p.name}">` : p.name}</div>
+    </a>
+  </article>`).join("");
+
+const waLink = text => `https://wa.me/${PHONE}?text=${encodeURIComponent(text)}`;
+
+document.querySelectorAll(".wa").forEach(a => {
+  a.href = waLink("Здравствуйте! Мне нужен сайт.");
+  a.target = "_blank";
+  a.rel = "noopener";
+});
+
+document.getElementById("form").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = document.getElementById("name").value.trim();
+  const idea = document.getElementById("idea").value.trim();
+  window.open(waLink(`Здравствуйте! Меня зовут ${name}.\n\n${idea}`), "_blank", "noopener");
+});
+
+if ("IntersectionObserver" in window) {
+  document.documentElement.classList.add("js");
+  const io = new IntersectionObserver(list => list.forEach(x => {
+    if (x.isIntersecting) { x.target.classList.add("on"); io.unobserve(x.target); }
+  }));
+  document.querySelectorAll(".rv").forEach(el => io.observe(el));
+}
+</script>
+</body>
+</html>
