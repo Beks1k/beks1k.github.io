@@ -1,37 +1,31 @@
 
 <svg xmlns="http://www.w3.org/2000/svg"
-     viewBox="0 0 64 64"
-     width="64"
-     height="64">
+     viewBox="0 0 640 640"
+     width="640"
+     height="640">
+  <rect width="640" height="640" fill="#FFFFFF"/>
 
-  <defs>
-    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#1e3a8a"/>
-      <stop offset="50%" stop-color="#0f172a"/>
-      <stop offset="100%" stop-color="#1d4ed8"/>
-    </linearGradient>
+  <path
+    fill="#000000"
+    fill-rule="evenodd"
+    d="
+      M140 90
+      H500
+      V190
+      H250
+      V270
+      H365
+      C470 270 530 330 530 420
+      C530 510 465 560 365 560
+      H140
+      Z
 
-    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-      <feGaussianBlur stdDeviation="2.5" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
+      M250 365
+      H360
+      C410 365 430 385 430 420
+      C430 455 410 465 360 465
+      H250
+      Z
+    "/>
 
-  <rect x="2" y="2" width="60" height="60"
-        rx="16"
-        fill="url(#bgGrad)"
-        stroke="#3b82f6"
-        stroke-width="2"/>
-
-  <text x="50%" y="53%"
-        dominant-baseline="middle"
-        text-anchor="middle"
-        font-family="Arial, sans-serif"
-        font-weight="900"
-        font-size="38"
-        fill="#ffffff"
-        filter="url(#glow)">Б</text>
 </svg>
