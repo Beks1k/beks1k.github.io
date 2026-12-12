@@ -1,0 +1,31 @@
+
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 640 640"
+     width="640"
+     height="640">
+  <rect width="640" height="640" fill="#FFFFFF"/>
+
+  <path
+    fill="#000000"
+    fill-rule="evenodd"
+    d="
+      M140 90
+      H500
+      V190
+      H250
+      V270
+      H365
+      C470 270 530 330 530 420
+      C530 510 465 560 365 560
+      H140
+      Z
+
+      M250 365
+      H360
+      C410 365 430 385 430 420
+      C430 455 410 465 360 465
+      H250
+      Z
+    "/>
+
+</svg>

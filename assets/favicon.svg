@@ -3,29 +3,28 @@
      viewBox="0 0 640 640"
      width="640"
      height="640">
-  <rect width="640" height="640" fill="#FFFFFF"/>
 
-  <path
-    fill="#000000"
-    fill-rule="evenodd"
-    d="
-      M140 90
-      H500
-      V190
-      H250
-      V270
-      H365
-      C470 270 530 330 530 420
-      C530 510 465 560 365 560
-      H140
-      Z
+  <defs>
+    <style>
+      @import url('https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,300..600&amp;display=swap');
 
-      M250 365
-      H360
-      C410 365 430 385 430 420
-      C430 455 410 465 360 465
-      H250
-      Z
-    "/>
+      .logo {
+        font-family: 'Literata', serif;
+        font-weight: 500;
+        font-optical-sizing: auto;
+      }
+    </style>
+  </defs>
+
+  <rect width="640" height="640" fill="#141414"/>
+
+  <text
+    x="332"
+    y="320"
+    text-anchor="middle"
+    dominant-baseline="central"
+    class="logo"
+    font-size="385"
+    fill="#FFFFFF">Б</text>
 
 </svg>
