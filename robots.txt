@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://beks1k.github.io/sitemap.xml
