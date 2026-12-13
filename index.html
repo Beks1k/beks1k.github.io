@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Бекзат — сайты, которые живут в интернете</title>
-<meta name="description" content="Бекзат делает сайты под ключ: дизайн, код и публикация на github.io или mywire.org. Портфолио проектов на GitHub.">
+<meta name="description" content="Бекзат делает сайты под ключ: дизайн, код и публикация на github.io или на вашем домене. Портфолио проектов на GitHub.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Бекзат — сайты, которые живут в интернете">
-<meta property="og:description" content="Дизайн, код и публикация готовых сайтов на github.io или mywire.org.">
+<meta property="og:description" content="Дизайн, код и публикация готовых сайтов на github.io или на вашем домене.">
 <meta name="theme-color" id="themeColor" content="#FAF9F6">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -184,8 +184,7 @@ h1{font-size:clamp(2.6rem,6.3vw,5.3rem);line-height:1.01;letter-spacing:-.03em;m
   nav{order:3;width:100%;justify-content:space-between;gap:10px;margin-top:2px}
   nav a{font-size:11px;letter-spacing:.03em}
   html{scroll-padding-top:118px}
-  .deck-chip{left:3%}
-  .deck-card.b{right:4%}
+  .deck{display:none}
 }
 </style>
 <style>
@@ -344,11 +343,12 @@ form .btn{justify-self:start;margin-top:2px}
 .form-note[data-state="ok"]{color:var(--ac-text)}
 .direct{padding:24px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--sf)}
 .direct-h{font:500 10.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--tx2);margin-bottom:6px}
-.direct-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;border-bottom:1px solid var(--line);font:400 1.16rem/1.3 var(--serif);letter-spacing:-.01em;transition:color .2s}
+.direct-link{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font:400 1.16rem/1.3 var(--serif);letter-spacing:-.01em;transition:color .2s}
 .direct-link:last-of-type{border-bottom:0}
-.direct-link span{flex:none;font:400 .95rem var(--sans);color:var(--tx2);transition:color .2s,transform .3s var(--ease)}
+.direct-link small{display:block;margin-bottom:4px;font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.07em;color:var(--tx2)}
+.direct-link>span{flex:none;font:400 .95rem var(--sans);color:var(--tx2);transition:color .2s,transform .3s var(--ease)}
 .direct-link:hover{color:var(--ac-text)}
-.direct-link:hover span{color:var(--ac-text);transform:translate(3px,-3px)}
+.direct-link:hover>span{color:var(--ac-text);transform:translate(3px,-3px)}
 .direct-note{margin-top:12px;font-size:13px;line-height:1.55;color:var(--tx2)}
 
 /* ============ Подвал ============ */
@@ -366,17 +366,34 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
 .top-link:hover{color:var(--ac-text)}
 .top-link:hover span{transform:translateY(-3px)}
 
-/* ============ Заставка при загрузке ============ */
-#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:var(--bg);transition:transform .85s cubic-bezier(.76,0,.24,1),visibility .85s}
-#intro.out{transform:translateY(-100%);visibility:hidden}
-.intro-in{text-align:center;animation:introIn .55s var(--ease) both}
-.intro-brand{display:block;font:400 clamp(1.7rem,4vw,2.3rem)/1.1 var(--serif);letter-spacing:-.02em}
+/* ============ Вход «внутрь» сайта ============ */
+html.intro-lock,html.intro-lock body{overflow:hidden;height:100%}
+html.intro-hold .hero *{animation-play-state:paused!important}
+.hero{will-change:transform}
+#intro{
+  --r:0;
+  position:fixed;inset:0;z-index:200;display:grid;place-items:center;
+  background:var(--bg);touch-action:none;cursor:pointer;
+  -webkit-mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--r) * 1px - 90px),#000 calc(var(--r) * 1px));
+  mask-image:radial-gradient(circle at 50% 50%,transparent calc(var(--r) * 1px - 90px),#000 calc(var(--r) * 1px));
+}
+.intro-in{text-align:center;will-change:transform,opacity;animation:introIn .6s var(--ease) both}
+.intro-brand{display:block;font:400 clamp(2.4rem,9vw,5.6rem)/1.05 var(--serif);letter-spacing:-.03em}
 .intro-brand span{color:var(--ac)}
-.intro-line{display:block;width:0;height:1px;margin:15px auto 0;background:var(--line);animation:introLine .85s .15s var(--ease) forwards}
-.intro-tag{display:block;margin-top:12px;font:500 9.5px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.14em;color:var(--tx2);opacity:0;animation:introTag .5s .55s ease forwards}
+.intro-line{display:block;width:0;height:1px;margin:18px auto 0;background:var(--line);animation:introLine .9s .15s var(--ease) forwards}
+.intro-tag{display:block;margin-top:14px;font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--tx2);opacity:0;animation:introTag .5s .55s ease forwards}
+.intro-hint{
+  position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 6vh);
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  font:500 10px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.16em;color:var(--tx2);
+  opacity:0;animation:introTag .5s 1s ease forwards;transition:opacity .3s ease;
+}
+.intro-hint.gone{opacity:0!important;animation:none}
+.intro-hint i{display:block;width:1px;height:34px;background:linear-gradient(var(--ac),transparent);transform-origin:top;animation:hintLine 1.6s ease-in-out infinite}
 @keyframes introIn{from{opacity:0;transform:translateY(10px)}}
 @keyframes introLine{to{width:170px}}
 @keyframes introTag{to{opacity:1}}
+@keyframes hintLine{0%{transform:scaleY(0);opacity:1}60%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
 
 /* ============ Анимации появления ============ */
 .js .sec::before{transform:scaleX(0);transition:transform 1.1s var(--ease)}
@@ -465,8 +482,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           <span class="line"><span style="--i:1">которые <em>живут</em></span></span>
           <span class="line"><span style="--i:2">в интернете.</span></span>
         </h1>
-        <p class="hero-sub">Меня зовут Бекзат. Рисую дизайн, пишу код и публикую готовые сайты на github.io или с адресом mywire.org.</p>
-        <div class="hero-cta">
+        <p class="hero-sub">Меня зовут Бекзат. Рисую дизайн, пишу код и публикую готовые сайты на github.io или на вашем собственном домене.</p>
           <a class="btn wa" href="#contact">Написать в WhatsApp <span class="arr" aria-hidden="true">↗</span></a>
           <a class="btn btn-ghost" href="#works">Смотреть проекты <span class="arr" aria-hidden="true">↓</span></a>
         </div>
@@ -477,7 +493,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
         </div>
       </div>
 
-      <div class="deck" aria-hidden="true">
+      <!-- <div class="deck" aria-hidden="true">
         <div class="deck-card a">
           <div class="win">
             <div class="win-bar"><i></i><i></i><i></i><span>FountHW</span></div>
@@ -490,15 +506,14 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
             <img src="assets/readx.png" alt="" width="800" height="500" loading="lazy" decoding="async">
           </div>
         </div>
-        <span class="deck-chip">дизайн · код · публикация</span>
       </div>
-    </div>
+    </div> -->
   </section>
 
   <div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <div class="mq"><span>React</span><i></i><span>Vite</span><i></i><span>Firebase</span><i></i><span>Electron</span><i></i><span>Capacitor</span><i></i><span>Go</span><i></i><span>GitHub Pages</span><i></i><span>MyWire</span><i></i></div>
-      <div class="mq"><span>React</span><i></i><span>Vite</span><i></i><span>Firebase</span><i></i><span>Electron</span><i></i><span>Capacitor</span><i></i><span>Go</span><i></i><span>GitHub Pages</span><i></i><span>MyWire</span><i></i></div>
+      <div class="mq"><span>React</span><i></i><span>Vite</span><i></i><span>Firebase</span><i></i><span>Electron</span><i></i><span>Capacitor</span><i></i><span>Go</span><i></i><span>GitHub Pages</span><i></i><span>Свой домен</span><i></i></div>
+      <div class="mq"><span>React</span><i></i><span>Vite</span><i></i><span>Firebase</span><i></i><span>Electron</span><i></i><span>Capacitor</span><i></i><span>Go</span><i></i><span>GitHub Pages</span><i></i><span>Свой домен</span><i></i></div>
     </div>
   </div>
 
@@ -551,7 +566,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           <article class="svc reveal d3" data-n="03">
             <span class="svc-tag">Запуск</span>
             <h3>Публикация и адрес</h3>
-            <p>Настрою GitHub Pages и подключу короткий адрес mywire.org.</p>
+            <p>Настрою GitHub Pages и подключу ваш собственный домен.</p>
           </article>
         </div>
       </div>
@@ -567,7 +582,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           <div class="step reveal d1"><b>01</b><h3>Задача</h3><p>Обсуждаем, что должен делать сайт и для кого он.</p></div>
           <div class="step reveal d2"><b>02</b><h3>Структура</h3><p>Собираю разделы и продумываю путь посетителя по странице.</p></div>
           <div class="step reveal d3"><b>03</b><h3>Дизайн и код</h3><p>Рисую, верстаю и подключаю нужные функции.</p></div>
-          <div class="step reveal d4"><b>04</b><h3>Публикация</h3><p>Выкладываю сайт на github.io или mywire.org и передаю ссылку.</p></div>
+          <div class="step reveal d4"><b>04</b><h3>Публикация</h3><p>Выкладываю сайт на github.io или на вашем домене и передаю ссылку.</p></div>
         </div>
       </div>
     </section>
@@ -593,12 +608,12 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
             </div>
           </article>
           <article class="addr-card reveal d2">
-            <span class="addr-tag">Домен</span>
-            <h3>mywire.org</h3>
-            <p>MyWire — бесплатное доменное окончание сервиса Dynu. Это адрес, а не хостинг: он направляет посетителя туда, где лежит сайт — например, на GitHub Pages.</p>
+            <span class="addr-tag">Свой домен</span>
+            <h3>vashe-imya.kz</h3>
+            <p>Собственный домен делает адрес коротким и запоминающимся. Вы покупаете его у регистратора, а я подключаю к GitHub Pages: сайт открывается по вашему адресу, с бесплатным HTTPS.</p>
             <div class="code">
-              <code>vashe-imya.mywire.org</code>
-              <button class="copy" type="button" data-copy="vashe-imya.mywire.org" aria-label="Скопировать адрес vashe-imya.mywire.org">
+              <code>vashe-imya.kz</code>
+              <button class="copy" type="button" data-copy="vashe-imya.kz" aria-label="Скопировать адрес vashe-imya.kz">
                 <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
                 <span class="copy-txt" aria-live="polite">Копировать</span>
               </button>
@@ -617,7 +632,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
         <div class="faq">
           <div class="faq-item open reveal">
             <button class="faq-q" type="button" aria-expanded="true" aria-controls="faq-a1">Сколько стоит сайт?<span class="faq-ic" aria-hidden="true"></span></button>
-            <div class="faq-a" id="faq-a1"><div><p>Зависит от задачи: визитка и лендинг — один объём, веб-приложение — другой. Напишите, что нужно, и я скажу точнее.</p></div></div>
+            <div class="faq-a" id="faq-a1"><div><p>Стоимость зависит от ваших пожеланий и задач. Мы подберём оптимальное решение под ваш бюджет — от простого сайта-визитки до полноценного веб-приложения.</p></div></div>
           </div>
           <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a2">Сколько времени это займёт?<span class="faq-ic" aria-hidden="true"></span></button>
@@ -625,7 +640,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           </div>
           <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a3">Где будет жить сайт?<span class="faq-ic" aria-hidden="true"></span></button>
-            <div class="faq-a" id="faq-a3"><div><p>На GitHub Pages — бесплатно, по адресу вида vashe-imya.github.io. При желании подключим короткий адрес mywire.org.</p></div></div>
+            <div class="faq-a" id="faq-a3"><div><p>На GitHub Pages — бесплатно, по адресу вида vashe-imya.github.io. При желании подключим ваш собственный домен.</p></div></div>
           </div>
           <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a4">Можно доработать существующий сайт?<span class="faq-ic" aria-hidden="true"></span></button>
@@ -637,7 +652,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           </div>
           <div class="faq-item reveal">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-a6">Как начать?<span class="faq-ic" aria-hidden="true"></span></button>
-            <div class="faq-a" id="faq-a6"><div><p>Напишите в WhatsApp пару слов о задаче. Дальше обсудим детали.</p></div></div>
+            <div class="faq-a" id="faq-a6"><div><p>Всё просто! Напишите нам в WhatsApp и расскажите о своей идее.</p></div></div>
           </div>
         </div>
       </div>
@@ -654,7 +669,7 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
           <form id="form">
             <div class="field">
               <label for="name">Как вас зовут</label>
-              <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Бекзат" required>
+              <input id="name" name="name" type="text" autocomplete="name" placeholder="Например, Арман" required>
             </div>
             <div class="field">
               <label for="idea">Что должен делать сайт</label>
@@ -664,10 +679,11 @@ footer{border-top:1px solid var(--line);margin-top:clamp(24px,4vw,48px);padding:
             <p class="form-note" id="formNote" role="status">После отправки откроется WhatsApp с готовым сообщением.</p>
           </form>
           <aside class="direct reveal d2">
-            <p class="direct-h">Или сразу</p>
-            <a class="direct-link wa" href="#contact">Написать в WhatsApp <span aria-hidden="true">↗</span></a>
-            <a class="direct-link" href="https://github.com/beks1k/" target="_blank" rel="noopener">Профиль на GitHub <span aria-hidden="true">↗</span></a>
-            <p class="direct-note">WhatsApp — самый быстрый способ: сообщение придёт напрямую.</p>
+            <p class="direct-h">Мои контакты</p>
+            <a class="direct-link" href="tel:+77783784231"><div><small>Телефон</small>+7 778 378 42 31</div><span aria-hidden="true">↗</span></a>
+            <a class="direct-link wa" href="#contact"><div><small>WhatsApp</small>Написать в WhatsApp</div><span aria-hidden="true">↗</span></a>
+            <a class="direct-link" href="https://github.com/beks1k/" target="_blank" rel="noopener"><div><small>GitHub</small>github.com/beks1k</div><span aria-hidden="true">↗</span></a>
+            <p class="direct-note">Или хотите связаться? WhatsApp — самый быстрый способ: сообщение придёт напрямую.</p>
           </aside>
         </div>
       </div>
@@ -998,28 +1014,97 @@ if (hero && finePointer && !reduceMotion) {
   hero.addEventListener("pointerleave", () => set(0, 0));
 }
 
-/* ---------- Заставка (один раз за сессию) ---------- */
-(function intro() {
-  if (reduceMotion) return;
-  try { if (sessionStorage.getItem("seenIntro") === "1") return; } catch (e) {}
+/* ---------- Вход «внутрь»: сайт открывается при скролле ---------- */
+(function enter() {
+  if (reduceMotion || !hero) return;
+  if ((window.scrollY || 0) > 40 || location.hash) return;
+
   const el = document.createElement("div");
   el.id = "intro";
   el.setAttribute("aria-hidden", "true");
-  el.innerHTML = '<div class="intro-in"><span class="intro-brand">Бекзат<span>.</span></span><span class="intro-line"></span><span class="intro-tag">портфолио · 2026</span></div>';
+  el.innerHTML =
+    '<div class="intro-in"><span class="intro-brand">Бекзат<span>.</span></span><span class="intro-line"></span><span class="intro-tag">портфолио · 2026</span></div>' +
+    '<span class="intro-hint">Листайте вниз<i></i></span>';
   document.body.appendChild(el);
-  try { sessionStorage.setItem("seenIntro", "1"); } catch (e) {}
-  let done = false;
-  const dismiss = () => {
-    if (done) return;
-    done = true;
-    el.classList.add("out");
-    window.removeEventListener("pointerdown", dismiss);
-    window.removeEventListener("keydown", dismiss);
-    setTimeout(() => el.remove(), 900);
-  };
-  window.addEventListener("pointerdown", dismiss, { passive: true });
-  window.addEventListener("keydown", dismiss, { passive: true });
-  setTimeout(dismiss, 950);
+  root.classList.add("intro-lock", "intro-hold");
+
+  const inner = el.querySelector(".intro-in");
+  const hint = el.querySelector(".intro-hint");
+  let target = 0, cur = 0, raf = 0, idle = 0, released = false, finished = false, maxR = 0, touchY = null;
+
+  const measure = () => { maxR = Math.hypot(window.innerWidth, window.innerHeight) / 2 + 100; };
+  measure();
+  window.addEventListener("resize", measure);
+
+  function render() {
+    const e = Math.pow(cur, 1.7);
+    el.style.setProperty("--r", (maxR * e).toFixed(1));
+    inner.style.transform = "scale(" + (1 + cur * 2.6).toFixed(3) + ")";
+    inner.style.opacity = Math.max(0, 1 - cur * 1.8).toFixed(3);
+    hero.style.transform = "scale(" + (1.14 - 0.14 * e).toFixed(4) + ")";
+    if (cur > 0.02) hint.classList.add("gone"); else hint.classList.remove("gone");
+    if (cur > 0.25 && !released) { released = true; root.classList.remove("intro-hold"); }
+  }
+
+  function tick() {
+    raf = 0;
+    cur += (target - cur) * 0.13;
+    if (Math.abs(target - cur) < 0.0008) cur = target;
+    render();
+    if (cur >= 1) { finish(); return; }
+    if (cur !== target) raf = requestAnimationFrame(tick);
+  }
+  function kick() { if (!raf && !finished) raf = requestAnimationFrame(tick); }
+
+  function finish() {
+    if (finished) return;
+    finished = true;
+    cancelAnimationFrame(raf);
+    clearTimeout(idle);
+    window.removeEventListener("wheel", onWheel);
+    window.removeEventListener("touchstart", onTouchStart);
+    window.removeEventListener("touchmove", onTouchMove);
+    window.removeEventListener("keydown", onKey);
+    window.removeEventListener("resize", measure);
+    el.remove();
+    hero.style.transform = "";
+    root.classList.remove("intro-lock", "intro-hold");
+    window.scrollTo(0, 0);
+    onScroll();
+  }
+
+  function push(d) {
+    target = Math.min(1, Math.max(0, target + d));
+    clearTimeout(idle);
+    idle = setTimeout(() => { target = target > 0.35 ? 1 : 0; kick(); }, 450);
+    kick();
+  }
+  function openNow() { clearTimeout(idle); target = 1; kick(); }
+
+  function onWheel(e) {
+    e.preventDefault();
+    const k = e.deltaMode === 1 ? 33 : 1;
+    push(e.deltaY * k / 1100);
+  }
+  function onTouchStart(e) { touchY = e.touches[0].clientY; }
+  function onTouchMove(e) {
+    e.preventDefault();
+    if (touchY === null) return;
+    const y = e.touches[0].clientY;
+    push((touchY - y) / (window.innerHeight * 0.7));
+    touchY = y;
+  }
+  function onKey(e) {
+    if (["ArrowDown", "PageDown", " ", "Spacebar", "Enter", "End"].indexOf(e.key) > -1) { e.preventDefault(); openNow(); }
+    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); push(-0.2); }
+  }
+
+  window.addEventListener("wheel", onWheel, { passive: false });
+  window.addEventListener("touchstart", onTouchStart, { passive: true });
+  window.addEventListener("touchmove", onTouchMove, { passive: false });
+  window.addEventListener("keydown", onKey);
+  el.addEventListener("click", openNow);
+  render();
 })();
 </script>
 </body>
